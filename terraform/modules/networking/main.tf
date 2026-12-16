@@ -14,7 +14,7 @@ resource "aws_vpc" "starttech-vpc" {
 
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.starttech-vpc.id
-  tags = { Name = "starttech-igw" }
+  tags   = { Name = "starttech-igw" }
 }
 
 resource "aws_subnet" "public" {

@@ -9,6 +9,12 @@ terraform {
       version = "~> 3.0"
     }
   }
+
+  backend "s3" {
+    bucket = "starttech-tfstate-915639744855"
+    key    = "starttech/terraform.tfstate"
+    region = "us-east-1"
+  }
 }
 
 provider "aws" {
@@ -37,9 +43,9 @@ module "database" {
 }
 
 module "cdn" {
-  source                        = "./modules/cdn"
-  s3_bucket_id                  = module.storage.s3_bucket_id
-  s3_bucket_arn                 = module.storage.s3_bucket_arn
+  source                         = "./modules/cdn"
+  s3_bucket_id                   = module.storage.s3_bucket_id
+  s3_bucket_arn                  = module.storage.s3_bucket_arn
   s3_bucket_regional_domain_name = module.storage.s3_bucket_regional_domain_name
-  alb_dns_name                  = var.alb_dns_name
+  alb_dns_name                   = var.alb_dns_name
 }

@@ -1,2 +1,2 @@
 aws_region   = "us-east-1"
-alb_dns_name = "https://amazonaws.com"
+alb_dns_name = "your-alb-dns-name.us-east-1.elb.amazonaws.com"
