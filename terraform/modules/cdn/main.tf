@@ -91,7 +91,7 @@ resource "aws_s3_bucket_policy" "allow_cloudfront" {
     Statement = [{
       Sid       = "AllowCloudFrontServicePrincipal"
       Effect    = "Allow"
-      Principal = { Service = "https://amazonaws.com" }
+      Principal = { Service = "cloudfront.amazonaws.com" }
       Action    = "s3:GetObject"
       Resource  = "${var.s3_bucket_arn}/*"
       Condition = {
